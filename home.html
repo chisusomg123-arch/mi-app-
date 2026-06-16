@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Plus - Inicio</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .task-input-container{
+            display:flex;
+            gap:5px;
+            margin-bottom:15px;
+        }
+
+        .task-input-container input{
+            flex:1;
+            padding:8px;
+            border-radius:5px;
+            border:1px solid #ccc;
+        }
+
+        .add-btn{
+            padding:8px 12px;
+            background:#4CAF50;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+
+        .delete-btn{
+            margin-left:10px;
+            background:red;
+            color:white;
+            border:none;
+            border-radius:5px;
+            padding:3px 8px;
+            cursor:pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="screen-container">
+
+        <header class="welcome-header">
+            <h2>Bienvenido</h2>
+            <h2>usuario</h2>
+        </header>
+
+        <div class="sticky-note">
+            <h3 class="note-title">Trabajo para mañana</h3>
+
+            <!-- Campo para agregar tareas -->
+            <div class="task-input-container">
+                <input type="text" id="newTask" placeholder="Nueva tarea">
+                <button class="add-btn" onclick="agregarTarea()">+</button>
+            </div>
+
+            <ol class="task-list" id="taskList">
+                <li>
+                    trabajo de matemáticas
+                    <button class="delete-btn" onclick="eliminarTarea(this)">X</button>
+                </li>
+                <li>
+                    folder de cyt
+                    <button class="delete-btn" onclick="eliminarTarea(this)">X</button>
+                </li>
+                <li>
+                    cuadro de arte
+                    <button class="delete-btn" onclick="eliminarTarea(this)">X</button>
+                </li>
+            </ol>
+
+            <div class="note-character">🐧</div>
+        </div>
+
+        <button class="next-button" onclick="window.location.href='weekly.html'">
+            siguiente <span class="arrow-icon">→</span>
+        </button>
+
+    </div>
+
+    <script>
+        function agregarTarea() {
+            let input = document.getElementById("newTask");
+            let texto = input.value.trim();
+
+            if (texto === "") {
+                alert("Escribe una tarea");
+                return;
+            }
+
+            let lista = document.getElementById("taskList");
+
+            let nuevaTarea = document.createElement("li");
+            nuevaTarea.innerHTML = `
+                ${texto}
+                <button class="delete-btn" onclick="eliminarTarea(this)">X</button>
+            `;
+
+            lista.appendChild(nuevaTarea);
+            input.value = "";
+        }
+
+        function eliminarTarea(boton) {
+            boton.parentElement.remove();
+        }
+    </script>
+
+</body>
+</html>

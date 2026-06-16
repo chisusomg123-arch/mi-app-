@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Plus - Recreo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container recreational-screen">
+        
+        <header class="recreational-header">
+            <h1>Zona de Recreo</h1>
+            <p>Elige un juego para despejar tu mente.</p>
+        </header>
+
+        <main class="games-grid">
+            <div class="game-item-box">
+                <div class="game-img-cover sopa"></div>
+                <h3>Sopa de Letras</h3>
+                <a href="https://www.epasatiempos.es/sopas-de-letras.php" target="_blank" class="btn-join-link">Jugar ahora</a>
+            </div>
+
+            <div class="game-item-box">
+                <div class="game-img-cover mapas"></div>
+                <h3>Geografía</h3>
+                <a href="https://online.seterra.com/es" target="_blank" class="btn-join-link">Jugar ahora</a>
+            </div>
+
+            <div class="game-item-box">
+                <div class="game-img-cover ajedrez"></div>
+                <h3>Ajedrez</h3>
+                <a href="https://www.chess.com/es/play/computer" target="_blank" class="btn-join-link">Jugar ahora</a>
+            </div>
+
+            <div class="game-item-box">
+                <div class="game-img-cover puzzle"></div>
+                <h3>Rompecabezas</h3>
+                <a href="https://www.jigsawplanet.com/" target="_blank" class="btn-join-link">Jugar ahora</a>
+            </div>
+        </main>
+
+        <footer class="recreational-footer">
+            <div class="game-timer">
+                <span class="timer-label">Tiempo restante:</span>
+                <span class="timer-counter">45</span> <span class="min-label">min</span>
+            </div>
+            <button class="btn-back" onclick="window.location.href='weekly.html'">Volver al estudio</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

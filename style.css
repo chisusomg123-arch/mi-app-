@@ -1,0 +1,620 @@
+/* ==========================================
+   ESTILOS GENERALES Y BASE
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Comic Sans MS', 'Arial', sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #1a1a1a; 
+}
+
+/* Contenedor tipo Celular con la IMAGEN DE FONDO REAL */
+.screen-container {
+    width: 360px;
+    height: 740px;
+    background-image: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.3)), 
+                      url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=600');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px 20px;
+    overflow: hidden;
+    box-shadow: 0px 10px 30px rgba(0,0,0,0.5);
+    border-radius: 20px;
+}
+
+/* ==========================================
+   ESTILOS PANTALLA DE CARGA (index.html)
+   ========================================== */
+.app-title {
+    text-align: center;
+    color: #4a5568;
+    font-size: 2.2rem; 
+    text-transform: lowercase;
+    margin-top: 20px;
+}
+
+.app-title h1 {
+    font-weight: bold;
+    line-height: 0.95;
+}
+
+.character {
+    font-size: 4rem;
+    align-self: flex-start;
+    margin-left: 20px;
+    margin-bottom: -20px;
+    z-index: 2;
+    animation: bounce 0.6s infinite alternate;
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-10px); }
+}
+
+.progress-container {
+    width: 95%;
+    height: 28px;
+    background-color: rgba(106, 76, 156, 0.4); 
+    border-radius: 25px;
+    position: relative;
+    padding: 3px;
+    z-index: 1;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background-color: #6a4c9c; 
+    border-radius: 25px;
+    position: relative;
+    transition: width 0.1s linear;
+}
+
+.progress-circle {
+    width: 16px;
+    height: 16px;
+    background-color: #ffffff;
+    border-radius: 50%;
+    position: absolute;
+    right: 3px;
+    top: 3px;
+}
+
+.motivational-text {
+    text-align: center;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    line-height: 1.4;
+    background-color: rgba(255, 255, 255, 0.6); 
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+
+/* ==========================================
+   ESTILOS PANTALLA PRINCIPAL (home.html)
+   ========================================== */
+.welcome-header {
+    text-align: center;
+    color: #1a1a1a;
+    font-size: 1.8rem;
+    line-height: 1.1;
+    margin-top: 10px;
+}
+
+.welcome-header h2 {
+    font-weight: bold;
+}
+
+.sticky-note {
+    background-color: #fff9c4; 
+    width: 95%;
+    padding: 25px 20px;
+    border-radius: 4px;
+    box-shadow: 5px 5px 15px rgba(0,0,0,0.15);
+    position: relative;
+    transform: rotate(-1deg);
+    border-bottom-right-radius: 15px 100px;
+}
+
+.note-title {
+    color: #e91e63; 
+    text-align: center;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.task-list {
+    list-style-position: inside;
+    color: #333;
+    font-size: 1.1rem;
+    line-height: 1.8;
+}
+
+.task-list li {
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+
+.note-character {
+    position: absolute;
+    right: -10px;
+    bottom: 20px;
+    font-size: 4rem;
+    z-index: 5;
+    filter: drop-shadow(2px 4px 5px rgba(0,0,0,0.2));
+}
+
+.next-button {
+    background-color: #fdd835; 
+    color: #1a1a1a;
+    border: none;
+    width: 90%;
+    padding: 12px;
+    font-size: 1.4rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.next-button:hover {
+    background-color: #fbc02d;
+    transform: scale(1.03);
+}
+
+.arrow-icon {
+    background-color: transparent;
+    border: 2px solid #1a1a1a;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1rem;
+}
+
+/* ==========================================
+   ESTILOS PANTALLA SEMANAL (weekly.html)
+   ========================================== */
+.weekly-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-top: 10px;
+    gap: 10px; 
+}
+
+.weekly-title {
+    color: #1a1a1a;
+    font-size: 2.2rem;
+    font-weight: bold;
+    text-align: center;
+    text-transform: lowercase;
+}
+
+.weekly-subtitle {
+    color: #e91e63; 
+    font-size: 1.6rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+.weekly-character {
+    font-size: 4.5rem;
+    align-self: flex-start;
+    margin-left: 10px;
+    margin-bottom: -30px;
+    z-index: 5;
+    filter: drop-shadow(2px 4px 5px rgba(0,0,0,0.2));
+}
+
+.weekly-list {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+    background-color: rgba(255, 255, 255, 0.9); 
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.15);
+}
+
+.weekly-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-bottom: 12px;
+    font-size: 1.2rem;
+    color: #1a1a1a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.weekly-list-item:last-child {
+    margin-bottom: 0;
+}
+
+.weekly-list-item input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 24px;
+    height: 24px;
+    border: 3px solid #1a1a1a;
+    border-radius: 4px;
+    background-color: transparent;
+    cursor: pointer;
+    position: relative;
+}
+
+.weekly-list-item input[type="checkbox"]::after {
+    content: "✖";
+    font-size: 1.2rem;
+    color: #e91e63;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0;
+}
+
+.weekly-list-item input[type="checkbox"]:checked::after {
+    opacity: 1;
+}
+
+.weekly-modes {
+    display: flex;
+    flex-direction: column;
+    width: 95%;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.btn-mode {
+    border: none;
+    padding: 14px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.15);
+    text-transform: lowercase;
+}
+
+.btn-concentracion {
+    background-color: #00ebff; 
+    color: #1a1a1a;
+}
+
+.btn-recreativo {
+    background-color: #ff2a2a; 
+    color: #ffffff;
+}
+
+/* ==========================================
+   ESTILOS PANTALLA RECREATIVA (recreational.html)
+   ========================================== */
+.recreational-screen {
+    background-image: linear-gradient(to bottom, rgba(255,255,255,0.4), rgba(255,255,255,0.4)), 
+                      url('https://images.unsplash.com/photo-1589939705384-5185137a7f0f?q=80&w=400') !important;
+    background-size: cover;
+    padding: 30px 15px 20px 15px;
+}
+
+.recreational-header {
+    width: 100%;
+    background-color: #e0e0e0;
+    border: 3px solid #1a1a1a;
+    text-align: center;
+    padding: 5px;
+    margin-bottom: 15px;
+    box-shadow: 3px 3px 0px #1a1a1a;
+}
+
+.recreational-header h2 {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #1a1a1a;
+    text-transform: uppercase;
+}
+
+.games-list {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 15px;
+    flex-grow: 1;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+.game-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    gap: 15px;
+}
+
+.game-item.reverse {
+    flex-direction: row-reverse;
+}
+
+.game-img-placeholder {
+    width: 140px;
+    height: 100px;
+    border: 3px solid #1a1a1a;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.2);
+}
+
+.text-soup { background-image: url('https://images.unsplash.com/photo-1518156677180-95a2893f3e9f?q=80&w=200'); }
+.adventure-game { background-image: url('https://images.unsplash.com/photo-1607604276583-eef5d076aa5f?q=80&w=200'); }
+.puzzle-game { background-image: url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=200'); }
+.board-game { background-image: url('https://images.unsplash.com/photo-1610890716171-6b1bb98ffd09?q=80&w=200'); }
+
+.btn-join {
+    background-color: #00ff66; 
+    color: #1a1a1a;
+    border: 3px solid #1a1a1a;
+    font-size: 1.3rem;
+    font-weight: bold;
+    padding: 6px 15px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px #1a1a1a;
+    text-transform: lowercase;
+}
+
+.btn-join:hover {
+    background-color: #00cc52;
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #1a1a1a;
+}
+
+.recreational-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    width: 100%;
+    margin-top: 15px;
+}
+
+.game-timer {
+    background-color: #ff0000; 
+    border: 3px solid #1a1a1a;
+    color: #ffffff;
+    padding: 8px;
+    width: 130px;
+    text-align: center;
+    font-weight: bold;
+    line-height: 1.1;
+    font-size: 1.1rem;
+    box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+}
+
+.timer-counter {
+    font-size: 1.5rem;
+    margin-top: 2px;
+    font-weight: 900;
+}
+
+.btn-back {
+    background-color: #e0e0e0;
+    color: #1a1a1a;
+    border: 3px solid #1a1a1a;
+    padding: 10px 25px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 4px 4px 0px #1a1a1a;
+    text-transform: lowercase;
+    transition: background-color 0.2s;
+}
+
+.btn-back:hover {
+    background-color: #d4d4d4;
+    box-shadow: 3px 3px 0px #1a1a1a;
+}
+/* Contenedor mejorado para imágenes llamativas */
+.game-img-cover {
+    width: 100%;
+    height: 130px;
+    background-size: contain; /* Cambiado a contain para que no se corte la ilustración */
+    background-repeat: no-repeat;
+    background-position: center;
+    border-radius: 16px;
+    margin-bottom: 12px;
+    background-color: #f8fafc; /* Fondo suave para que resalte la imagen */
+    transition: transform 0.3s ease;
+}
+
+/* Efecto hover: las imágenes crecen un poco al pasar el mouse */
+.game-item-box:hover .game-img-cover {
+    transform: scale(1.05);
+}
+
+/* URLs de imágenes de alta calidad (Estilo Ilustración 3D/Flat moderno) */
+.sopa {
+    background-image: url('https://cdn-icons-png.flaticon.com/512/3203/3203730.png');
+}
+
+.mapas {
+    background-image: url('https://cdn-icons-png.flaticon.com/512/3061/3061340.png');
+}
+
+.ajedrez {
+    background-image: url('https://cdn-icons-png.flaticon.com/512/2921/2921935.png');
+}
+
+.puzzle {
+    background-image: url('https://cdn-icons-png.flaticon.com/512/3063/3063177.png');
+}
+
+/* Ajuste del botón "unirse" para que sea más llamativo */
+.btn-join-link {
+    display: block;
+    text-align: center;
+    background: #005088;
+    color: white;
+    text-decoration: none;
+    padding: 8px 0;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+    width: 90%;
+    transition: background 0.3s;
+}
+
+.btn-join-link:hover {
+    background: #11caa0;
+}
+/* Contenedor principal para mantener consistencia */
+.recreational-screen {
+    background-color: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.recreational-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.recreational-header h1 {
+    color: #005088;
+    font-size: 24px;
+}
+
+.games-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: auto;
+}
+
+.game-item-box {
+    background: white;
+    padding: 15px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+}
+
+.game-item-box h3 {
+    font-size: 14px;
+    margin: 10px 0;
+    color: #334155;
+}
+
+/* Footer elegante */
+.recreational-footer {
+    background: #005088;
+    color: white;
+    padding: 20px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.timer-counter {
+    font-size: 24px;
+    font-weight: bold;
+    color: #deff9a;
+}
+
+.btn-back {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+.concentration-page { background-color: #f1f5f9; }
+
+.app-item {
+    display: flex;
+    align-items: center;
+    background: white;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.app-icon-container {
+    width: 40px;
+    margin-right: 15px;
+}
+
+.app-icon-container img {
+    width: 100%;
+    height: auto;
+}
+
+.app-name {
+    flex-grow: 1;
+    font-weight: bold;
+    color: #334155;
+}
+
+/* Ajuste del switch */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 24px;
+}
+
+.switch input { opacity: 0; }
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #cbd5e1;
+    border-radius: 24px;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px; width: 18px;
+    left: 3px; bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+}
+
+input:checked + .slider { background-color: #7B52AB; } /* Morado concentrado */
+input:checked + .slider:before { transform: translateX(26px); }
